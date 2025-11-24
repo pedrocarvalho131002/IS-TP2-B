@@ -40,9 +40,9 @@ def validar_xml(xml_file, xsd_file):
         print(f"❌ Erro inesperado: {e}")
         return False
 
+
 if __name__ == "__main__":
-    # Apenas o nome dos ficheiros (o caminho é resolvido na função acima)
-    arquivo_xml = "fraud_detection.xml"
-    arquivo_xsd = "fraude.xsd"
+    arquivo_xml = "output.xml"
+    arquivo_xsd = "generic.xsd"
 
     validar_xml(arquivo_xml, arquivo_xsd)

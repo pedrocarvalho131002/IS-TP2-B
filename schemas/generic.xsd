@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- Elemento raiz -->
+  <xs:element name="Data">
+    <xs:complexType>
+      <xs:sequence>
+        <!-- Record pode repetir muitas vezes -->
+        <xs:element name="Record" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <!--Cada Record pode ter qualquer conjunto de campos -->
+              <xs:any processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

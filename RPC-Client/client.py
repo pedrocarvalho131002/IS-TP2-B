@@ -1,25 +1,42 @@
-import xmlrpc.client
-import time
+from xmlrpc.client import ServerProxy
+import socket
 
-def conectar_servidor():
-    print("A tentar conectar ao servidor RPC (rpc-server:8000)...")
-    
-    # Conecta ao servidor via nome do serviço Docker
-    server = xmlrpc.client.ServerProxy('http://rpc-server:8000')
-    
+def connect_server():
+    hosts = [
+        "http://localhost:8000",   # Localhost
+        "http://rpc-server:8000",  # Docker
+    ]
+
+    for url in hosts:
+        try:
+            print(f"A tentar conectar ao servidor: {url}")
+            server = ServerProxy(url, allow_none=True)
+
+            # Teste rápido: chamar um método do servidor
+            server.system.listMethods()
+
+            print(f"🟢 Conectado via {url}\n")
+            return server
+        
+        except Exception:
+            print(f"❌ Falha ao conectar a {url}")
+
+    raise ConnectionError("Nenhum servidor RPC encontrado.")
+
+
+def main():
     try:
-        # Chama a função remota 'relatorio_seguranca'
-        print("A pedir relatório...")
-        resposta = server.relatorio_seguranca()
-        
-        print("\n" + "="*30)
+        server = connect_server()
+
+        print("A pedir relatório ao servidor...")
+        resposta = server.relatorio_dataset()
+
+        print("\nResposta do Servidor:\n")
         print(resposta)
-        print("="*30 + "\n")
-        
-    except ConnectionRefusedError:
-        print("❌ Erro: Não consigo encontrar o servidor. Ele está a correr?")
+
     except Exception as e:
         print(f"❌ Erro: {e}")
 
+
 if __name__ == "__main__":
-    conectar_servidor()
+    main()

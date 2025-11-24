@@ -3,65 +3,59 @@ from xmlrpc.server import SimpleXMLRPCRequestHandler
 import xml.etree.ElementTree as ET
 import os
 
-# Permite que o servidor aceite pedidos
 class RequestHandler(SimpleXMLRPCRequestHandler):
     rpc_paths = ('/RPC2',)
 
 def start_server():
-    # 1. Configurar caminho para a pasta data (que está dois níveis acima/ao lado)
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    xml_path = os.path.join(base_dir, "..", "data", "fraud_detection.xml")
+    xml_path = os.path.join(base_dir, "..", "data", "output.xml")  # XML genérico
 
-    print(f"SERVER: A iniciar...")
-    print(f"A ler base de dados: {xml_path}")
+    print("SERVER: A iniciar...")
+    print(f"A carregar base de dados: {xml_path}")
 
-    # --- FUNÇÃO DISPONÍVEL PARA O CLIENTE ---
-    def get_fraud_report():
+    # Função RPC exposta ao cliente
+    def relatorio_dataset():
         if not os.path.exists(xml_path):
             return "❌ Erro: Base de dados XML não encontrada."
-        
+
         try:
             tree = ET.parse(xml_path)
             root = tree.getroot()
-            
-            # ATUALIZADO: Usando as tags corretas (Transaction, IsFraud)
-            all_transactions = root.findall(".//Transaction")
-            
-            fraudes = []
-            for t in all_transactions:
-                fraud_tag = t.find('IsFraud')
-                # Verifica se a tag existe e se é '1'
-                if fraud_tag is not None and fraud_tag.text == '1':
-                    fraudes.append(t)
-            
-            total = len(fraudes)
-            msg = f"--- RELATÓRIO DE SEGURANÇA ---\n"
-            msg += f"Total de Transações Analisadas: {len(all_transactions)}\n"
-            msg += f"FRAUDES DETETADAS: {total}\n"
-            msg += "--------------------------------\n"
 
-            if total > 0:
-                msg += "Últimas 3 Fraudes detetadas:\n"
-                # Mostra as últimas 3 (ou todas se forem menos de 3)
-                for i, f in enumerate(fraudes[-3:]):
-                    cat = f.find('Category').text
-                    amount = f.find('Amount').text
-                    msg += f" {i+1}. Categoria: {cat} | Valor: {amount}€\n"
-            else:
-                msg += "Sistema Seguro. Nenhuma anomalia detetada.\n"
-                
+            # Cada linha do CSV virou um <Record>
+            records = root.findall(".//Record")
+            total_records = len(records)
+
+            if total_records == 0:
+                return "⚠️ XML válido mas sem registos."
+
+            # Extrair colunas dinamicamente
+            first = records[0]
+            colunas = [elem.tag for elem in first]
+
+            # Construir relatório
+            msg = "\n📊 --- RELATÓRIO DO DATASET ---\n"
+            msg += f"Total de Registos: {total_records}\n"
+            msg += f"Total de Colunas: {len(colunas)}\n"
+            msg += "Colunas Detetadas:\n"
+
+            for c in colunas:
+                msg += f"  - {c}\n"
+
+            msg += "\n✔️ Relatório concluído.\n"
             return msg
 
         except Exception as e:
-            return f"Erro interno no servidor: {str(e)}"
+            return f"❌ Erro interno no servidor: {str(e)}"
 
-    # 2. Iniciar servidor na porta 8000
+    # Iniciar servidor na porta 8000
     with SimpleXMLRPCServer(('0.0.0.0', 8000), requestHandler=RequestHandler) as server:
         server.register_introspection_functions()
-        server.register_function(get_fraud_report, 'relatorio_seguranca')
-        
+        server.register_function(relatorio_dataset, 'relatorio_dataset')
+
         print("✅ Servidor RPC Online na porta 8000! (Ctrl+C para parar)")
         server.serve_forever()
+
 
 if __name__ == "__main__":
     start_server()
