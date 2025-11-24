@@ -1,0 +1,1 @@
+fazer import do DATASET (formato csv) para a pasta data. O ficheiro tem de ter o nome "input.csv"

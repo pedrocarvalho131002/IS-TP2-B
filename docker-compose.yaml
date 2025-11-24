@@ -3,20 +3,19 @@ version: "3.9"
 services:
   rpc-server:
     build: ./RPC-Server
-    container_name: rpc_server
+    container_name: rpc-server
     ports:
-      - "5000:5000"
-    volumes:
-      - ./data:/data
-      - ./schemas:/app/schemas
-    restart: unless-stopped
-
-  rpc-client:
-    build: ./RPC-Client
-    container_name: rpc_client
-    depends_on:
-      - rpc-server
+      - "8000:8000"
     volumes:
       - ./data:/app/data
-    stdin_open: true
-    tty: true
+    restart: unless-stopped
+
+  basex:
+    image: basex/basexhttp:latest
+    container_name: basex
+    ports:
+      - "9999:8984"
+      - "1984:1984"
+    volumes:
+      - ./data:/srv/basex/data
+    restart: unless-stopped

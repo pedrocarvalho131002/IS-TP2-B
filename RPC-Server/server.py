@@ -7,33 +7,38 @@ class RequestHandler(SimpleXMLRPCRequestHandler):
     rpc_paths = ('/RPC2',)
 
 def start_server():
+    # O caminho do XML funciona tanto localmente como no Docker
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    xml_path = os.path.join(base_dir, "..", "data", "output.xml")  # XML genérico
+
+    # Se existe a pasta local "data", usa-a
+    local_xml = os.path.join(base_dir, "..", "data", "output.xml")
+
+    # Se estiver dentro do Docker, a pasta montada será /app/data/output.xml
+    docker_xml = "/app/data/output.xml"
+
+    # Escolher automaticamente qual existe
+    xml_path = local_xml if os.path.exists(local_xml) else docker_xml
 
     print("SERVER: A iniciar...")
-    print(f"A carregar base de dados: {xml_path}")
+    print(f"XML carregado de: {xml_path}")
 
-    # Função RPC exposta ao cliente
     def relatorio_dataset():
         if not os.path.exists(xml_path):
-            return "❌ Erro: Base de dados XML não encontrada."
+            return f"❌ Erro: Base de dados XML não encontrada.\nProcurado em: {xml_path}"
 
         try:
             tree = ET.parse(xml_path)
             root = tree.getroot()
 
-            # Cada linha do CSV virou um <Record>
             records = root.findall(".//Record")
             total_records = len(records)
 
             if total_records == 0:
                 return "⚠️ XML válido mas sem registos."
 
-            # Extrair colunas dinamicamente
             first = records[0]
             colunas = [elem.tag for elem in first]
 
-            # Construir relatório
             msg = "\n📊 --- RELATÓRIO DO DATASET ---\n"
             msg += f"Total de Registos: {total_records}\n"
             msg += f"Total de Colunas: {len(colunas)}\n"
@@ -48,7 +53,7 @@ def start_server():
         except Exception as e:
             return f"❌ Erro interno no servidor: {str(e)}"
 
-    # Iniciar servidor na porta 8000
+    # Escutar em todas as interfaces = funciona local + Docker
     with SimpleXMLRPCServer(('0.0.0.0', 8000), requestHandler=RequestHandler) as server:
         server.register_introspection_functions()
         server.register_function(relatorio_dataset, 'relatorio_dataset')

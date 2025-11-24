@@ -1,0 +1,27 @@
+18:18:38.571	SERVER	admin	OK	Server was started (port: 1984).
+18:18:38.673	SERVER	admin	OK	HTTP Server was started (port: 8984).
+18:19:48.127	172.18.0.1:50168	admin	REQUEST	[GET] /
+18:19:48.137	172.18.0.1:50168	admin	404	Service not found.	17.65 ms
+18:19:48.312	172.18.0.1:50168	admin	REQUEST	[GET] /favicon.ico
+18:19:48.313	172.18.0.1:50168	admin	404	Service not found.	1.77 ms
+18:20:54.065	172.18.0.1:37748	admin	REQUEST	[GET] /
+18:20:54.068	172.18.0.1:37748	admin	404	Service not found.	4.18 ms
+18:23:38.956	SERVER	admin	OK	HTTP Server was stopped (port: 8984).
+18:23:38.975	SERVER	admin	OK	Server was stopped (port: 1984).
+18:24:04.783	SERVER	admin	OK	Server was started (port: 1984).
+18:24:04.880	SERVER	admin	OK	HTTP Server was started (port: 8984).
+18:24:14.362	172.18.0.1:53020	admin	REQUEST	[GET] /
+18:24:14.369	172.18.0.1:53020	admin	404	Service not found.	9.38 ms
+18:24:14.481	172.18.0.1:53020	admin	REQUEST	[GET] /favicon.ico
+18:24:14.485	172.18.0.1:53020	admin	404	Service not found.	5.07 ms
+18:34:08.098	SERVER	admin	OK	Server was stopped (port: 1984).
+18:34:08.098	SERVER	admin	OK	HTTP Server was stopped (port: 8984).
+18:47:08.410	SERVER	admin	OK	Server was started (port: 1984).
+18:47:08.497	SERVER	admin	OK	HTTP Server was started (port: 8984).
+18:47:15.905	172.18.0.1:44690	admin	REQUEST	[GET] /
+18:47:15.914	172.18.0.1:44690	admin	404	Service not found.	12.66 ms
+18:48:28.949	172.18.0.1:35462	admin	REQUEST	[GET] /
+18:48:28.960	172.18.0.1:35462	admin	404	Service not found.	11.98 ms
+18:48:53.599	172.18.0.1:35462	admin	401	Basic authentication expected.	1.14 ms
+18:48:59.491	172.18.0.1:35462	admin	REQUEST	[GET] /rest
+18:48:59.642	172.18.0.1:35462	admin	200		154.0 ms
