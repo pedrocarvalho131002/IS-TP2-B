@@ -10,10 +10,10 @@ def start_server():
     # O caminho do XML funciona tanto localmente como no Docker
     base_dir = os.path.dirname(os.path.abspath(__file__))
 
-    # Se existe a pasta local "data", usa-a
+    # pasta "data"
     local_xml = os.path.join(base_dir, "..", "data", "output.xml")
 
-    # Se estiver dentro do Docker, a pasta montada será /app/data/output.xml
+    # docker
     docker_xml = "/app/data/output.xml"
 
     # Escolher automaticamente qual existe
@@ -24,7 +24,7 @@ def start_server():
 
     def relatorio_dataset():
         if not os.path.exists(xml_path):
-            return f"❌ Erro: Base de dados XML não encontrada.\nProcurado em: {xml_path}"
+            return f"Erro: Base de dados XML não encontrada.\nProcurado em: {xml_path}"
 
         try:
             tree = ET.parse(xml_path)
@@ -34,12 +34,12 @@ def start_server():
             total_records = len(records)
 
             if total_records == 0:
-                return "⚠️ XML válido mas sem registos."
+                return "XML válido mas sem registos."
 
             first = records[0]
             colunas = [elem.tag for elem in first]
 
-            msg = "\n📊 --- RELATÓRIO DO DATASET ---\n"
+            msg = "\n--- RELATÓRIO DO DATASET ---\n"
             msg += f"Total de Registos: {total_records}\n"
             msg += f"Total de Colunas: {len(colunas)}\n"
             msg += "Colunas Detetadas:\n"
@@ -47,18 +47,18 @@ def start_server():
             for c in colunas:
                 msg += f"  - {c}\n"
 
-            msg += "\n✔️ Relatório concluído.\n"
+            msg += "\nRelatório concluído.\n"
             return msg
 
         except Exception as e:
-            return f"❌ Erro interno no servidor: {str(e)}"
+            return f"Erro interno no servidor: {str(e)}"
 
     # Escutar em todas as interfaces = funciona local + Docker
     with SimpleXMLRPCServer(('0.0.0.0', 8000), requestHandler=RequestHandler) as server:
         server.register_introspection_functions()
         server.register_function(relatorio_dataset, 'relatorio_dataset')
 
-        print("✅ Servidor RPC Online na porta 8000! (Ctrl+C para parar)")
+        print("Servidor RPC Online na porta 8000! (Ctrl+C para parar)")
         server.serve_forever()
 
 

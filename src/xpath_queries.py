@@ -6,7 +6,7 @@ def load_xml(xml_filename):
     xml_path = os.path.join(script_dir, "..", "data", xml_filename)
 
     if not os.path.exists(xml_path):
-        print(f"❌ XML não encontrado: {xml_path}")
+        print(f"XML não encontrado: {xml_path}")
         return None
 
     return etree.parse(xml_path)

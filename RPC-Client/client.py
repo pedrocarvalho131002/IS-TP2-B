@@ -15,11 +15,11 @@ def connect_server():
             # Teste rápido: chamar um método do servidor
             server.system.listMethods()
 
-            print(f"🟢 Conectado via {url}\n")
+            print(f"Conectado via {url}\n")
             return server
         
         except Exception:
-            print(f"❌ Falha ao conectar a {url}")
+            print(f"Falha ao conectar a {url}")
 
     raise ConnectionError("Nenhum servidor RPC encontrado.")
 
@@ -35,7 +35,7 @@ def main():
         print(resposta)
 
     except Exception as e:
-        print(f"❌ Erro: {e}")
+        print(f"Erro: {e}")
 
 
 if __name__ == "__main__":
